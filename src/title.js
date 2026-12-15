@@ -1,4 +1,4 @@
-import Body from './body.js?v=2'
+import Body from './body.js?v=3'
 
 const START = 0
 const CONTROLS = 1

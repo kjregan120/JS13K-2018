@@ -1,5 +1,5 @@
-import Body from './body.js?v=2'
-import create from './create.js?v=2'
+import Body from './body.js?v=3'
+import create from './create.js?v=3'
 
 export default class Bar extends Body {
   constructor (x, y, width, height, on) {
