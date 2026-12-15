@@ -1,5 +1,14 @@
 import {Note, Sequence} from './tinymusic.js'
-const ac = new AudioContext()
+const ac = new (window.AudioContext || window.webkitAudioContext)()
+
+// iOS (and most mobile browsers) keep audio suspended until the player
+// touches the screen or presses a key, so resume it on the first gesture.
+const unlockAudio = () => {
+  if (ac.state !== 'running') ac.resume()
+}
+for (const type of ['touchend', 'pointerdown', 'keydown', 'click']) {
+  document.addEventListener(type, unlockAudio, {passive: true})
+}
 
 export const MUSIC_LOW_A = new Sequence(ac, 100, [
   'B2 q',

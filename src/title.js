@@ -11,6 +11,20 @@ export default class Title extends Body {
     this.game = game
     this.items = [].slice.call(this.element.querySelectorAll('.menu .item'))
     this.selected = START
+
+    // Tap a menu item to choose it.
+    this.items.forEach((item, index) => {
+      item.addEventListener('click', () => {
+        this.selected = index
+        if (this.selected === index) this.choose()
+      })
+    })
+  }
+
+  get count () {
+    // The level editor needs a mouse and keyboard, so it's hidden on touch.
+    const touch = document.documentElement.classList.contains('touch')
+    return touch ? ITEMS.length - 1 : ITEMS.length
   }
 
   keydown ({key}) {
@@ -48,7 +62,7 @@ export default class Title extends Body {
   }
 
   set selected (value) {
-    this._selected = Math.min(ITEMS.length - 1, Math.max(0, value || 0))
+    this._selected = Math.min(this.count - 1, Math.max(0, value || 0))
 
     this.items.forEach((item, index) => {
       item.classList.toggle('selected', index === this.selected)
