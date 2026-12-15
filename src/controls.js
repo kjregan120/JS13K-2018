@@ -1,5 +1,5 @@
-import Body from './body.js?v=2'
-import {DOWN, PRESSED} from './keys.js?v=2'
+import Body from './body.js?v=3'
+import {DOWN, PRESSED} from './keys.js?v=3'
 
 class Key extends Body {
   constructor (id, pressed) {

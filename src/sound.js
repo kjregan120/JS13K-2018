@@ -1,4 +1,4 @@
-import {Note, Sequence} from './tinymusic.js?v=2'
+import {Note, Sequence} from './tinymusic.js?v=3'
 const ac = new (window.AudioContext || window.webkitAudioContext)()
 
 // iOS (and most mobile browsers) keep audio suspended until the player

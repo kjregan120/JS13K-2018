@@ -1,19 +1,19 @@
-import {onPress, upKey} from './src/keys.js?v=2'
-import levels from './src/levels.js?v=2'
-import sleep from './src/sleep.js?v=2'
-import Body from './src/body.js?v=2'
-import Goal from './src/goal.js?v=2'
-import Guy from './src/guy.js?v=2'
-import Bar from './src/bar.js?v=2'
-import Title from './src/title.js?v=2'
-import {GOAL_FX, JUMP_FX, DEATH_FX, ON_FX, OFF_FX, playWin, playMusic} from './src/sound.js?v=2'
-import create from './src/create.js?v=2'
-import {WIDTH, HEIGHT} from './src/dimensions.js?v=2'
-import Counter from './src/counter.js?v=2'
-import Spikes from './src/spikes.js?v=2'
-import Controls from './src/controls.js?v=2'
-import Editor from './src/editor.js?v=2'
-import Touch from './src/touch.js?v=2'
+import {onPress, upKey} from './src/keys.js?v=3'
+import levels from './src/levels.js?v=3'
+import sleep from './src/sleep.js?v=3'
+import Body from './src/body.js?v=3'
+import Goal from './src/goal.js?v=3'
+import Guy from './src/guy.js?v=3'
+import Bar from './src/bar.js?v=3'
+import Title from './src/title.js?v=3'
+import {GOAL_FX, JUMP_FX, DEATH_FX, ON_FX, OFF_FX, playWin, playMusic} from './src/sound.js?v=3'
+import create from './src/create.js?v=3'
+import {WIDTH, HEIGHT} from './src/dimensions.js?v=3'
+import Counter from './src/counter.js?v=3'
+import Spikes from './src/spikes.js?v=3'
+import Controls from './src/controls.js?v=3'
+import Editor from './src/editor.js?v=3'
+import Touch from './src/touch.js?v=3'
 
 class Scene extends Body {
   constructor (game, levels) {
@@ -286,14 +286,23 @@ if (level) {
   } catch (error) {}
 }
 
-let previous = 0
+// The physics were tuned at 60 frames per second, and the jump only works out
+// the same at that rate (at 120 Hz, as on iPhone/iPad ProMotion screens, the
+// guy jumped half as high). So the game always steps in fixed 1/60 s ticks,
+// running as many as the elapsed time calls for, whatever the screen's rate.
+const STEP = 1000 / 60
+const scale = (value) => Math.round(value * STEP / 1000)
+let previous = null
+let elapsed = 0
 requestAnimationFrame(function tick (time) {
-  // To deal with different frame rates, we define per-second speeds and adjust
-  // them according to the time since the last frame was rendered.
+  if (previous === null) previous = time
   // Cap it so a long pause (switching apps on a phone, a hidden tab) can't
-  // launch the guy across the level in a single frame.
-  const duration = Math.min(50, time - previous)
-  game.tick((value) => Math.round(value * duration / 1000))
+  // fast-forward the game.
+  elapsed += Math.min(100, time - previous)
   previous = time
+  while (elapsed >= STEP) {
+    game.tick(scale)
+    elapsed -= STEP
+  }
   requestAnimationFrame(tick)
 })

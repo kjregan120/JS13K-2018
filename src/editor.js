@@ -1,10 +1,10 @@
-import Bar from './bar.js?v=2'
-import Guy from './guy.js?v=2'
-import Goal from './goal.js?v=2'
-import Body from './body.js?v=2'
-import create from './create.js?v=2'
-import Spikes from './spikes.js?v=2'
-import {DOWN} from './keys.js?v=2'
+import Bar from './bar.js?v=3'
+import Guy from './guy.js?v=3'
+import Goal from './goal.js?v=3'
+import Body from './body.js?v=3'
+import create from './create.js?v=3'
+import Spikes from './spikes.js?v=3'
+import {DOWN} from './keys.js?v=3'
 
 const PADDING = 3
 

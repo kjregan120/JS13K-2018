@@ -1,4 +1,4 @@
-import {TOUCH} from './keys.js?v=2'
+import {TOUCH} from './keys.js?v=3'
 
 // Phones and tablets get on-screen buttons and tap-to-select menus.
 const isTouch = () => (
