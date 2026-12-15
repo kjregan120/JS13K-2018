@@ -1,5 +1,5 @@
-import Body from './body.js'
-import create from './create.js'
+import Body from './body.js?v=2'
+import create from './create.js?v=2'
 
 export default class Counter extends Body {
   constructor (element) {

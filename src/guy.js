@@ -1,6 +1,6 @@
-import {leftKey, rightKey} from './keys.js'
-import Body from './body.js'
-import create from './create.js'
+import {leftKey, rightKey} from './keys.js?v=2'
+import Body from './body.js?v=2'
+import create from './create.js?v=2'
 
 export default class Guy extends Body {
   constructor (x, y) {

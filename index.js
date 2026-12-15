@@ -1,19 +1,19 @@
-import {onPress, upKey} from './src/keys.js'
-import levels from './src/levels.js'
-import sleep from './src/sleep.js'
-import Body from './src/body.js'
-import Goal from './src/goal.js'
-import Guy from './src/guy.js'
-import Bar from './src/bar.js'
-import Title from './src/title.js'
-import {GOAL_FX, JUMP_FX, DEATH_FX, ON_FX, OFF_FX, playWin, playMusic} from './src/sound.js'
-import create from './src/create.js'
-import {WIDTH, HEIGHT} from './src/dimensions.js'
-import Counter from './src/counter.js'
-import Spikes from './src/spikes.js'
-import Controls from './src/controls.js'
-import Editor from './src/editor.js'
-import Touch from './src/touch.js'
+import {onPress, upKey} from './src/keys.js?v=2'
+import levels from './src/levels.js?v=2'
+import sleep from './src/sleep.js?v=2'
+import Body from './src/body.js?v=2'
+import Goal from './src/goal.js?v=2'
+import Guy from './src/guy.js?v=2'
+import Bar from './src/bar.js?v=2'
+import Title from './src/title.js?v=2'
+import {GOAL_FX, JUMP_FX, DEATH_FX, ON_FX, OFF_FX, playWin, playMusic} from './src/sound.js?v=2'
+import create from './src/create.js?v=2'
+import {WIDTH, HEIGHT} from './src/dimensions.js?v=2'
+import Counter from './src/counter.js?v=2'
+import Spikes from './src/spikes.js?v=2'
+import Controls from './src/controls.js?v=2'
+import Editor from './src/editor.js?v=2'
+import Touch from './src/touch.js?v=2'
 
 class Scene extends Body {
   constructor (game, levels) {
@@ -256,6 +256,10 @@ class Game {
   set state (value) {
     this._state = value
     document.body.dataset.state = value
+    this.touch.element.hidden = !(
+      this.state === 'play' &&
+      document.documentElement.classList.contains('touch')
+    )
 
     this.scene.hidden = this.state !== 'play'
     this.title.hidden = this.state !== 'title'

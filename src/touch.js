@@ -1,4 +1,4 @@
-import {TOUCH} from './keys.js'
+import {TOUCH} from './keys.js?v=2'
 
 // Phones and tablets get on-screen buttons and tap-to-select menus.
 const isTouch = () => (
@@ -6,6 +6,30 @@ const isTouch = () => (
   'ontouchstart' in window ||
   navigator.maxTouchPoints > 0
 )
+
+// Calls f for a quick tap (finger, pen, or mouse) on the element.
+const onTap = (element, f) => {
+  let start = null
+  element.addEventListener('pointerdown', (event) => {
+    if (event.button > 0) return
+    start = {id: event.pointerId, x: event.clientX, y: event.clientY}
+  })
+  element.addEventListener('pointerup', (event) => {
+    if (!start || start.id !== event.pointerId) return
+    const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y)
+    start = null
+    if (moved < 30) f(event)
+  })
+  element.addEventListener('pointercancel', () => { start = null })
+}
+
+// Screen position to the 768x480 game coordinates.
+const toSVG = (svg, {clientX, clientY}) => {
+  const point = svg.createSVGPoint()
+  point.x = clientX
+  point.y = clientY
+  return point.matrixTransform(svg.getScreenCTM().inverse())
+}
 
 export default class Touch {
   constructor (game) {
@@ -20,16 +44,35 @@ export default class Touch {
     }
 
     // Menus and end screens: tap instead of pressing Enter or Escape.
-    document.getElementById('controls').addEventListener('click', () => {
-      this.game.state = 'title'
+    // Pointer events are used (not click) because iOS Safari doesn't
+    // reliably send clicks to SVG shapes.
+    const title = this.game.title
+    onTap(document, (event) => {
+      if (!this.game.controls.hidden) {
+        this.game.state = 'title'
+        return
+      }
+      if (title.hidden) return
+      // Fingers get the whole screen: tapping the Controls line opens it,
+      // anywhere else starts the game. A mouse has to hit a menu item.
+      const {y} = toSVG(title.element, event)
+      const onTitle = title.element.contains(event.target)
+      if (event.pointerType === 'mouse' && !onTitle) return
+      const index = event.target.closest('.menu .item')
+        ? title.items.indexOf(event.target.closest('.menu .item'))
+        : event.pointerType === 'mouse' ? -1
+        : onTitle && y >= 321 && y < 353 ? 1 : 0
+      if (index < 0) return
+      title.selected = index
+      if (title.selected === index) title.choose()
     })
 
-    document.getElementById('congrats').addEventListener('click', () => {
-      this.game.scene.keydown({key: 'Enter'})
-    })
-
-    document.getElementById('esc').addEventListener('click', () => {
-      this.game.scene.keydown({key: 'Escape'})
+    onTap(document.getElementById('game'), (event) => {
+      if (this.game.scene.finished) {
+        this.game.scene.keydown({key: 'Enter'})
+      } else if (event.target.closest('#esc')) {
+        this.game.scene.keydown({key: 'Escape'})
+      }
     })
 
     // Stop iOS from pinch-zooming, scrolling, or opening the callout menu.
