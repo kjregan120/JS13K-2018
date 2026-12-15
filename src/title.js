@@ -1,4 +1,4 @@
-import Body from './body.js'
+import Body from './body.js?v=2'
 
 const START = 0
 const CONTROLS = 1
@@ -11,14 +11,6 @@ export default class Title extends Body {
     this.game = game
     this.items = [].slice.call(this.element.querySelectorAll('.menu .item'))
     this.selected = START
-
-    // Tap a menu item to choose it.
-    this.items.forEach((item, index) => {
-      item.addEventListener('click', () => {
-        this.selected = index
-        if (this.selected === index) this.choose()
-      })
-    })
   }
 
   get count () {

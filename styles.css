@@ -179,10 +179,6 @@ svg {
 
 /*  Touch (phones and tablets)  */
 
-#touch {
-  display: none;
-}
-
 .touch,
 .touch body {
   overflow: hidden;
@@ -220,7 +216,7 @@ svg {
   display: none;
 }
 
-.touch body[data-state="play"] #touch {
+#touch {
   display: flex;
 }
 
@@ -233,7 +229,7 @@ html.touch {
   justify-content: space-between;
   flex: none;
   width: 100%;
-  padding: 20px 20px 12px;
+  padding: 16px 20px 10px;
 }
 
 .pad {
@@ -274,42 +270,27 @@ html.touch {
   color: var(--secondary);
 }
 
-/* Portrait: the game sits on top, the buttons below it. */
-@media (orientation: portrait) {
-  .touch body[data-state="play"] > svg {
-    max-height: calc(100% - 120px);
-  }
+/* The game sits on top and the buttons in a bar right under it, in both
+   portrait and landscape. */
+.touch body[data-state="play"] > svg {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: calc(100% - var(--button) - 32px);
 }
 
-/* Landscape: leave a gutter on each side and stack the buttons in it. */
-@media (orientation: landscape) {
-  .touch body[data-state="play"] > svg {
-    width: calc(100% - 2 * (var(--button) + 28px));
-  }
-
-  .touch body[data-state="play"] #touch {
-    position: fixed;
-    inset:
-      env(safe-area-inset-top)
-      env(safe-area-inset-right)
-      env(safe-area-inset-bottom)
-      env(safe-area-inset-left);
-    align-items: flex-end;
-    padding: 14px;
-    pointer-events: none;
-    width: auto;
-  }
-
-  .touch .pad {
-    flex-direction: column;
-    pointer-events: auto;
-  }
+#touch {
+  max-width: 720px;
+  margin: 0 auto;
 }
 
-@media (orientation: landscape) and (max-height: 340px) {
+@media (max-height: 500px) {
   html.touch {
     --button: 60px;
-    --gap: 10px;
+    --gap: 12px;
+  }
+
+  #touch {
+    padding: 8px 16px 6px;
   }
 }
 
