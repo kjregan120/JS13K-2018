@@ -177,6 +177,152 @@ svg {
 
 
 
+/*  Touch (phones and tablets)  */
+
+#touch {
+  display: none;
+}
+
+.touch,
+.touch body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.touch body {
+  position: fixed;
+  inset: 0;
+  flex-direction: column;
+  justify-content: center;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  padding:
+    env(safe-area-inset-top)
+    env(safe-area-inset-right)
+    env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+.touch body > svg {
+  max-height: 100%;
+}
+
+.touch .menu .item,
+.touch #esc {
+  cursor: pointer;
+}
+
+/* The level editor needs a mouse and keyboard. */
+.touch #title .menu .item:nth-of-type(3) {
+  display: none;
+}
+
+.touch body[data-state="play"] #touch {
+  display: flex;
+}
+
+html.touch {
+  --button: 72px;
+  --gap: 14px;
+}
+
+#touch {
+  justify-content: space-between;
+  flex: none;
+  width: 100%;
+  padding: 20px 20px 12px;
+}
+
+.pad {
+  display: flex;
+  gap: var(--gap);
+}
+
+#touch button {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: 3px solid var(--accent);
+  border-radius: 0;
+  color: var(--accent);
+  fill: var(--accent);
+  height: var(--button);
+  margin: 0;
+  padding: 0;
+  touch-action: none;
+  width: var(--button);
+}
+
+#touch button svg {
+  height: 60%;
+  width: 60%;
+  max-height: none;
+}
+
+#touch button .outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+#touch button.down {
+  background: var(--accent);
+  fill: var(--secondary);
+  color: var(--secondary);
+}
+
+/* Portrait: the game sits on top, the buttons below it. */
+@media (orientation: portrait) {
+  .touch body[data-state="play"] > svg {
+    max-height: calc(100% - 120px);
+  }
+}
+
+/* Landscape: leave a gutter on each side and stack the buttons in it. */
+@media (orientation: landscape) {
+  .touch body[data-state="play"] > svg {
+    width: calc(100% - 2 * (var(--button) + 28px));
+  }
+
+  .touch body[data-state="play"] #touch {
+    position: fixed;
+    inset:
+      env(safe-area-inset-top)
+      env(safe-area-inset-right)
+      env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+    align-items: flex-end;
+    padding: 14px;
+    pointer-events: none;
+    width: auto;
+  }
+
+  .touch .pad {
+    flex-direction: column;
+    pointer-events: auto;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  html.touch {
+    --button: 60px;
+    --gap: 10px;
+  }
+}
+
+/* iPad and other big screens: larger buttons. */
+@media (min-width: 700px) and (min-height: 700px) {
+  html.touch {
+    --button: 96px;
+    --gap: 20px;
+  }
+}
+
+
+
 /*  Misc  */
 
 [hidden] {

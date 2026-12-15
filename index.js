@@ -13,6 +13,7 @@ import Counter from './src/counter.js'
 import Spikes from './src/spikes.js'
 import Controls from './src/controls.js'
 import Editor from './src/editor.js'
+import Touch from './src/touch.js'
 
 class Scene extends Body {
   constructor (game, levels) {
@@ -230,6 +231,7 @@ class Game {
       this
     )
     this.dialog = document.getElementById('dialog')
+    this.touch = new Touch(this)
     onPress(1, this.toggle.bind(this))
     document.addEventListener('keydown', this.keydown.bind(this))
   }
@@ -253,6 +255,7 @@ class Game {
 
   set state (value) {
     this._state = value
+    document.body.dataset.state = value
 
     this.scene.hidden = this.state !== 'play'
     this.title.hidden = this.state !== 'title'
@@ -283,7 +286,9 @@ let previous = 0
 requestAnimationFrame(function tick (time) {
   // To deal with different frame rates, we define per-second speeds and adjust
   // them according to the time since the last frame was rendered.
-  const duration = time - previous
+  // Cap it so a long pause (switching apps on a phone, a hidden tab) can't
+  // launch the guy across the level in a single frame.
+  const duration = Math.min(50, time - previous)
   game.tick((value) => Math.round(value * duration / 1000))
   previous = time
   requestAnimationFrame(tick)

@@ -1,5 +1,7 @@
 export const DOWN = new Set
 export const PRESSED = new Set
+// Buttons held on the on-screen touch controls: 'left', 'right', 'up'
+export const TOUCH = new Set
 
 const NO_DEFAULT = new Set([
   'w',
@@ -14,15 +16,16 @@ const NO_DEFAULT = new Set([
 ])
 
 export const upKey = () => (
-  DOWN.has('w') || DOWN.has('ArrowUp') || PRESSED.has(0) || PRESSED.has(12)
+  DOWN.has('w') || DOWN.has('ArrowUp') || PRESSED.has(0) || PRESSED.has(12) ||
+  TOUCH.has('up')
 )
 
 export const leftKey = () => (
-  DOWN.has('a') || DOWN.has('ArrowLeft') || PRESSED.has(14)
+  DOWN.has('a') || DOWN.has('ArrowLeft') || PRESSED.has(14) || TOUCH.has('left')
 )
 
 export const rightKey = () => (
-  DOWN.has('d') || DOWN.has('ArrowRight') || PRESSED.has(15)
+  DOWN.has('d') || DOWN.has('ArrowRight') || PRESSED.has(15) || TOUCH.has('right')
 )
 
 document.addEventListener('keydown', (event) => {
